@@ -55,6 +55,14 @@ class PrefixWithSortKeyTest extends TestCase
         );
     }
 
+    public function testInvalidUtf8()
+    {
+        // Transliterator::transliterate() returns false on invalid UTF-8
+        $key = SortKey::key("ABC \xff\xfe");
+
+        $this->assertStringStartsWith('abc', $key);
+    }
+
     public function testStripWithoutSeparator()
     {
         $this->assertEquals('Éléphant', SortKey::strip('Éléphant'));

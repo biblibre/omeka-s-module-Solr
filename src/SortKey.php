@@ -50,7 +50,9 @@ class SortKey
         $key = preg_replace('/[\s\p{Z}]+/u', ' ', $value) ?? $value;
         $key = preg_replace('/\p{C}+/u', '', $key) ?? $key;
 
-        $key = $transliterator ? $transliterator->transliterate($key) : mb_strtolower($key);
+        // transliterate() returns false on failure (invalid UTF-8 for instance)
+        $transliterated = $transliterator ? $transliterator->transliterate($key) : false;
+        $key = $transliterated !== false ? $transliterated : mb_strtolower($key);
 
         // The separator must never appear in the key, so that strip() splits on its first occurrence
         $key = str_replace('|', ' ', $key);
