@@ -9,7 +9,7 @@ The complete documentation can be found at <https://biblibre.github.io/omeka-s-m
 - PHP >= 8.0
 - Omeka S >= 3.1.0
 - Solr >= 5.1.0
-- Search module version 0.16.0 or greater is recommended (but not strictly required)
+- Search module version 0.17.3 or greater is recommended (but not strictly required)
 
 ## Quick start
 
