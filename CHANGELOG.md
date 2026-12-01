@@ -5,12 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.27.0] - 2026-12-01
 
 - Add transformation "Prefix with sort key (for facets)" and facet value
   renderer "Strip sort key (Solr)" to sort facet values in index order
   without taking into account case, accents and leading whitespace or invisible
   characters
+- Fix tests: do not try to activate Search module during tests
+- Search module version 0.17.3 or greater is now recommended (required to sort
+  facets in index order)
 
 ## [0.26.1] - 2026-09-04
 
@@ -313,6 +316,7 @@ The minimum Omeka S version required is 3.0.0
 
 First release
 
+[0.27.0]: https://github.com/biblibre/omeka-s-module-Solr/releases/tag/v0.27.0
 [0.26.1]: https://github.com/biblibre/omeka-s-module-Solr/releases/tag/v0.26.1
 [0.26.0]: https://github.com/biblibre/omeka-s-module-Solr/releases/tag/v0.26.0
 [0.25.0]: https://github.com/biblibre/omeka-s-module-Solr/releases/tag/v0.25.0
