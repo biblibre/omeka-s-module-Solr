@@ -41,43 +41,13 @@ abstract class SolrControllerTestCase extends TestCase
         ]);
         $solrMapping = $response->getContent();
 
-        $response = $this->api()->create('search_indexes', [
-            'o:name' => 'TestIndex',
-            'o:adapter' => 'solr',
-            'o:settings' => [
-                'resources' => [
-                    'items',
-                    'item_sets',
-                ],
-                'adapter' => [
-                    'solr_node_id' => $solrNode->id(),
-                ],
-            ],
-        ]);
-        $searchIndex = $response->getContent();
-        $response = $this->api()->create('search_pages', [
-            'o:name' => 'TestPage',
-            'o:path' => 'test/search',
-            'o:index_id' => $searchIndex->id(),
-            'o:form' => 'basic',
-            'o:settings' => [
-                'facets' => [],
-                'sort_fields' => [],
-            ],
-        ]);
-        $searchPage = $response->getContent();
-
         $this->solrNode = $solrNode;
         $this->solrMapping = $solrMapping;
-        $this->searchIndex = $searchIndex;
-        $this->searchPage = $searchPage;
     }
 
     public function tearDown(): void
     {
         $this->loginAsAdmin();
-        $this->api()->delete('search_pages', $this->searchPage->id());
-        $this->api()->delete('search_indexes', $this->searchIndex->id());
         $this->api()->delete('solr_mappings', $this->solrMapping->id());
         $this->api()->delete('solr_nodes', $this->solrNode->id());
     }

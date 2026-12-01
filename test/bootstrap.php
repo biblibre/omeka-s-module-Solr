@@ -25,11 +25,9 @@ $moduleName = 'Solr';
 
 // Enable Search and Solr modules
 $moduleManager = $serviceLocator->get('Omeka\ModuleManager');
-foreach (['Search', 'Solr'] as $name) {
-    $module = $moduleManager->getModule($name);
-    if ($module->getState() !== \Omeka\Module\Manager::STATE_ACTIVE) {
-        $moduleManager->install($module);
-    }
+$module = $moduleManager->getModule($moduleName);
+if ($module->getState() !== \Omeka\Module\Manager::STATE_ACTIVE) {
+    $moduleManager->install($module);
 }
 
 spl_autoload_register(function ($class) use ($moduleName) {
