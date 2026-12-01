@@ -50,6 +50,7 @@
 <li class="toctree-l2"><a class="reference internal" href="node-settings.html">Node settings</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Indexation fields</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#add-a-new-mapping">Add a new mapping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sort-facets-alphabetically">Sort facets alphabetically</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="search-fields.html">Search fields</a></li>
@@ -117,6 +118,28 @@ format.</p>
 <p>Other modules can add their own transformations</p>
 </dd>
 </dl>
+</section>
+<section id="sort-facets-alphabetically">
+<h2>Sort facets alphabetically<a class="headerlink" href="#sort-facets-alphabetically" title="Lien vers cette rubrique"></a></h2>
+<p>Solr sorts facet values in <em>Index order</em> using their binary representation:
+uppercase letters come before lowercase letters, accented letters come after
+<code class="docutils literal notranslate"><span class="pre">z</span></code>, and values starting with a whitespace or an invisible character (non
+breaking space, zero width space, …) come first.</p>
+<p>To get a sort order that is insensitive to case, accents and leading
+whitespace:</p>
+<ol class="arabic simple">
+<li><p>Create a mapping for the facet, using a <code class="docutils literal notranslate"><span class="pre">*_ss</span></code> Solr field (for instance
+<code class="docutils literal notranslate"><span class="pre">dcterms_subject_facet_ss</span></code>), and add the transformation <em>Prefix with sort
+key (for facets)</em> <strong>at the end</strong> of the transformations list. Keep a
+separate mapping (<code class="docutils literal notranslate"><span class="pre">*_txt</span></code> for instance) for full text search.</p></li>
+<li><p>In the node’s search fields, use this Solr field as <em>Facet field</em>.</p></li>
+<li><p>In the search page facets configuration, set <em>Value renderer</em> to <em>Strip sort
+key (Solr)</em> and <em>Sort</em> to <em>Index order asc</em>.</p></li>
+<li><p>Reindex.</p></li>
+</ol>
+<p>The indexed value looks like <code class="docutils literal notranslate"><span class="pre">elephant||Éléphant</span></code>: Solr sorts on the
+normalized part, the value renderer only displays the part after <code class="docutils literal notranslate"><span class="pre">||</span></code>. If the
+value renderer is not configured, the whole value is displayed.</p>
 </section>
 </section>
 
